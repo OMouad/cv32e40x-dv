@@ -19,8 +19,7 @@
 #
 ###############################################################################
 #
-# Redirection script to point to makefile under core with:
-# $(CV_CORE)/sim/uvmt/Makefile
+# Forward make targets to sim/uvmt/Makefile.
 #
 ###############################################################################
 

@@ -18,8 +18,7 @@
 #
 ###############################################################################
 #
-# Redirection script to point to makefile under core with:
-# $(CV_CORE)/sim/uvmt/Makefile
+# Forward make targets to sim/uvmt/Makefile.
 #
 ###############################################################################
 
@@ -32,12 +31,11 @@ endif
 MAKE           = make
 MAKE_PATH     := $(shell dirname $(realpath $(firstword $(MAKEFILE_LIST))))
 CORE_V_VERIF   = $(abspath $(MAKE_PATH)/..)
-CV_CORE_LC     = $(shell echo $(CV_CORE) | tr A-Z a-z)
 
-# If no targets specified, run default target in CV_CORE
+# If no targets specified, run the default target
 all:
-	$(MAKE) -C $(CORE_V_VERIF)/$(CV_CORE_LC)/sim/uvmt
+	$(MAKE) -C $(CORE_V_VERIF)/sim/uvmt
 
 # If specified recursively run each target in CV_CORE
 %:
-	$(MAKE) -C $(CORE_V_VERIF)/$(CV_CORE_LC)/sim/uvmt $@
+	$(MAKE) -C $(CORE_V_VERIF)/sim/uvmt $@

@@ -8,8 +8,8 @@ Unless otherwise noted all utilities in this directory should be agnostic to $CW
 should be able to run the utilities via a PATH from any directory.  The utilities will be able to 
 determine their own directory based on the implementation language hooks available.
 
-For example from a bash-type shell:<br>
-> % export PATH=./core-v-verif/bin:$PATH
+From the checkout root, add `bin` to your path.<br>
+> % export PATH="$PWD/bin:$PATH"
 
 Requirements
 ============
@@ -34,22 +34,14 @@ Documentation for each of the utilities are included below.  Each utility should
 on the command line for describing options and arguments available.
 
 ## makeuvmt
-This is a simple wrapper to redirect a make call to any core's UVMT Makefile.  This redirection script
-simply requires that you either:
-- specify CV_CORE in your environment -or-
-- specify CV_CORE on the maekeuvmt command line as an override
-
-The script will then invoke make in the following directory:<br>
-> \<core-v-verif>/$(CV_CORE)/sim/uvmt
-
-This should enable simulations to be executed regardess of current shell directory.  All common make flags
-and conventions should be passed to the underlying Makefile directory.
+This wrapper runs Make in `sim/uvmt` in the CV32E40X checkout.
+Set `CV_CORE=cv32e40x` in the environment or pass it on the command line.
 
 *Examples:*
-> \# makeuvmt can be invoked from any directory<br>
+> \# With CV_CORE=cv32e40x set in the environment<br>
 > % makeuvmt test TEST=hello-world WAVES=1 SIMULATOR=vsim<br>
-> \# Override the core to cv32e40x (regardless of CV_CORE environment setting)<br>
-> % makeuvmt test TEST=hello-world WAVES=1 CV_CORE=cv32e40x<br>
+> \# Set CV_CORE on the command line<br>
+> % makeuvmt test TEST=hello-world WAVES=1 SIMULATOR=vsim CV_CORE=cv32e40x<br>
 
 ## ci_check
 

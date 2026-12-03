@@ -46,6 +46,7 @@
 MAKE                  = make
 MAKE_PATH            := $(shell dirname $(realpath $(lastword $(MAKEFILE_LIST))))
 export CORE_V_VERIF   = $(abspath $(MAKE_PATH)/../..)
+CV32E40X_DV          := $(CORE_V_VERIF)
 export CV_CORE       ?= cv32e40x
 
 include ../ExternalRepos.mk
